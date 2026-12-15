@@ -34,10 +34,10 @@ resource "aws_s3_bucket" "tfstate" {
   force_destroy = true
 
   tags = {
-    Name        = local.bucket_name
-    Asignatura  = "AUY1103"
-    Proposito   = "TerraformRemoteState"
-    Gestionado  = "Terraform"
+    Name       = local.bucket_name
+    Asignatura = "AUY1103"
+    Proposito  = "TerraformRemoteState"
+    Gestionado = "Terraform"
   }
 }
 
