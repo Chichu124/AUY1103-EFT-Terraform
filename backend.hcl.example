@@ -1,0 +1,7 @@
+# Ejemplo de configuración parcial para backend remoto S3 (IE2.3.1).
+# Si ejecutas `bootstrap-backend/`, este archivo se genera automáticamente como `backend.hcl`.
+bucket         = "duoc-plataforma-tfstate-REEMPLAZAR_ACCOUNT_ID"
+key            = "auy1103/eft/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "duoc-plataforma-tfstate-lock"
+encrypt        = true
