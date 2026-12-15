@@ -15,14 +15,18 @@ module "servidor_estatico" {
   instance_profile   = var.usar_lab_instance_profile ? "LabInstanceProfile" : null
   exigir_imdsv2      = local.politica_base.exigir_imdsv2
 
-  user_data = templatefile("${path.module}/templates/user_data_estatico.sh.tftpl", {
-    entorno             = upper(var.environment)
-    region_nombre       = data.aws_region.actual.region
-    empresa_nombre      = title(var.empresa)
-    proyecto_nombre     = title(var.proyecto)
-    integrantes_nombres = local.integrantes_web
-    asignatura          = "AUY1103 - Infraestructura como Codigo I"
-  })
+  user_data = replace(
+    templatefile("${path.module}/templates/user_data_estatico.sh.tftpl", {
+      entorno             = upper(var.environment)
+      region_nombre       = data.aws_region.actual.region
+      empresa_nombre      = title(var.empresa)
+      proyecto_nombre     = title(var.proyecto)
+      integrantes_nombres = local.integrantes_web
+      asignatura          = "AUY1103 - Infraestructura como Codigo I"
+    }),
+    "\r\n",
+    "\n"
+  )
 
   tags = {
     Rol = "SitioEstatico"
@@ -45,11 +49,15 @@ module "servidores_backend" {
   instance_profile   = var.usar_lab_instance_profile ? "LabInstanceProfile" : null
   exigir_imdsv2      = local.politica_base.exigir_imdsv2
 
-  user_data = templatefile("${path.module}/templates/user_data_backend.sh.tftpl", {
-    entorno         = upper(var.environment)
-    region_nombre   = data.aws_region.actual.region
-    proyecto_nombre = var.proyecto
-  })
+  user_data = replace(
+    templatefile("${path.module}/templates/user_data_backend.sh.tftpl", {
+      entorno         = upper(var.environment)
+      region_nombre   = data.aws_region.actual.region
+      proyecto_nombre = var.proyecto
+    }),
+    "\r\n",
+    "\n"
+  )
 
   tags = {
     Rol = "BackendDocker"
