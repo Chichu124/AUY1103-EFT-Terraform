@@ -38,7 +38,7 @@ variable "proyecto" {
 variable "integrantes" {
   description = "Lista con los nombres del estudiante o equipo responsable"
   type        = list(string)
-  default     = ["abraham ravelo"]
+  default     = ["abraham ravelo", "albert ruiz"]
 
   validation {
     condition     = length(var.integrantes) >= 1

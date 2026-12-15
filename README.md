@@ -1,7 +1,7 @@
 # Evaluación Final Transversal (EFT) - Infraestructura como Código I (AUY1103)
 
 **Institución:** Duoc UC - Escuela de Informática y Telecomunicaciones  
-**Estudiante:** Abraham Ravelo  
+**Estudiantes:** Abraham Ravelo y Albert Ruiz  
 **Plataforma Objetivo:** AWS Academy Learner Lab (`us-east-1` / `us-west-2`)  
 **Ponderación:** 40%
 

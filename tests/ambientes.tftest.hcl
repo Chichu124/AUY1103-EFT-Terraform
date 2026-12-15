@@ -71,7 +71,7 @@ mock_provider "http" {
 variables {
   empresa     = "duoc"
   proyecto    = "plataforma"
-  integrantes = ["abraham ravelo"]
+  integrantes = ["abraham ravelo", "albert ruiz"]
   vpc_cidr    = "10.0.0.0/16"
 }
 

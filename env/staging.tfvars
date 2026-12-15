@@ -1,7 +1,7 @@
 environment             = "staging"
 empresa                 = "duoc"
 proyecto                = "plataforma"
-integrantes             = ["abraham ravelo"]
+integrantes             = ["abraham ravelo", "albert ruiz"]
 region                  = "us-west-2"
 vpc_cidr                = "10.15.0.0/16"
 cantidad_zonas          = 3
