@@ -179,11 +179,13 @@ El proyecto controla todas las fases del ciclo de vida (`init` → `validate` �
 - `lifecycle { create_before_destroy = true }` en Target Groups, Security Groups e instancias EC2.
 - Guardas `precondition` (bloquea instancias `micro`/`nano` en `prod`, exige subred de datos en `staging`/`prod`, exige correspondencia workspace-ambiente) y `postcondition` (arquitectura `x86_64` en AMI).
 - Persistencia declarativa de RDS MySQL mediante `conservar_datos` (genera snapshot final `duoc-plataforma-dev-final-3856ef` al destruir) y `snapshot_restauracion` para levantar una nueva instancia restaurada desde respaldo.
-- Protocolo de desmantelamiento ordenado al cierre de la evaluación para proteger el presupuesto de AWS Academy:
+- Protocolo de desmantelamiento ordenado ejecutado y verificado al cierre de la evaluación para proteger el presupuesto de AWS Academy (`Destroy complete! Resources: 45 destroyed.`, con `0` instancias EC2, `0` ALBs, `0` RDS y `0` recursos en state):
   ```powershell
   terraform workspace select dev
   terraform destroy -var-file env/dev.tfvars -var "conservar_datos=false"
   ```
+
+![Evidencia 09 — Desmantelamiento completo (terraform destroy — 45 recursos)](./docs/evidencias/09_destroy_y_limpieza_final.png)
 
 ---
 

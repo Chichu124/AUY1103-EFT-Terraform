@@ -93,6 +93,9 @@ flowchart TD
 ### 3.8. Detección y Remediación Declarativa de Discrepancias / Drift (`IE2.3.2`)
 ![Detección y corrección de drift con refresh-only](./docs/evidencias/07_drift_detection_y_correccion.png)
 
+### 3.9. Desmantelamiento Completo y Limpieza Final (`IL2.1.2` — `terraform destroy`)
+![Desmantelamiento completo de los 45 recursos en AWS](./docs/evidencias/09_destroy_y_limpieza_final.png)
+
 ---
 
 ## 4. Hallazgos de Debugging Resueltos en Laboratorio (`IL3.3`)
