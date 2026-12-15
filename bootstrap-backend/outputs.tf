@@ -1,6 +1,8 @@
 output "bucket_tfstate" {
   description = "Bucket S3 creado para el almacenamiento remoto de terraform.tfstate"
-  value       = aws_s3_bucket.tfstate.id
+  value       = local.bucket_name
+
+  depends_on = [aws_cloudformation_stack.tfstate_bucket]
 }
 
 output "tabla_lock_dynamodb" {
